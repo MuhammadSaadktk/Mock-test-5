@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>5th Mock Test (ETEA Style) - 100 Ultra-Tough MCQs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #ec4899;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --success: #10b981;
+            --error: #ef4444;
+            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            cursor: pointer;
+        }
+
+        .timer {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            color: var(--primary);
+            background: #e0e7ff;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            display: none;
+            /* Hidden on dashboard */
+        }
+
+        .negative-badge {
+            background: #fee2e2;
+            color: #991b1b;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            border: 1px solid #fecaca;
+            margin-right: 1rem;
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            width: 100%;
+            flex: 1;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        /* Dashboard Styles */
+        .dashboard-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 3rem;
+            border-radius: 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .hero-subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            background: #e0e7ff;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .stat-info h3 {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .stat-info .value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
+        .history-section {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .history-table th {
+            text-align: left;
+            padding: 1rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .history-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .score-badge {
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+
+        .score-good {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .score-avg {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+
+        .score-bad {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        /* Quiz Layout */
+        .quiz-layout {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 2rem;
+            gap: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .quiz-layout {
+                grid-template-columns: 1fr;
+                padding: 1rem;
+            }
+
+            .dashboard-container {
+                padding: 1rem;
+            }
+
+            .hero-card {
+                padding: 2rem 1rem;
+            }
+
+            .hero-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Sidebar */
+        aside {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 1.5rem;
+            height: fit-content;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 6rem;
+        }
+
+        .nav-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .nav-btn {
+            text-align: left;
+            padding: 0.75rem 1rem;
+            border: none;
+            background: transparent;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-btn:hover {
+            background: #f1f5f9;
+            color: var(--primary);
+        }
+
+        .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+
+        .nav-btn .badge {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.1rem 0.5rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+        }
+
+        .nav-btn:not(.active) .badge {
+            background: #e2e8f0;
+            color: var(--text-muted);
+        }
+
+        /* Content Area */
+        .content {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .section-header {
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-desc {
+            color: var(--text-muted);
+        }
+
+        /* Question Card */
+        .question-card {
+            background: var(--surface);
+            border-radius: 1rem;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s;
+            border: 1px solid transparent;
+        }
+
+        .question-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .q-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .q-number {
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 1px;
+        }
+
+        .q-bloom {
+            font-size: 0.75rem;
+            background: #f1f5f9;
+            padding: 0.25rem 0.75rem;
+            border-radius: 999px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .q-text {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        @media (max-width: 640px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            border: 2px solid var(--border);
+            border-radius: 0.75rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .option-label:hover {
+            border-color: var(--primary);
+            background: #eef2ff;
+        }
+
+        .option-input {
+            display: none;
+        }
+
+        .option-circle {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--text-muted);
+            border-radius: 50%;
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            flex-shrink: 0;
+        }
+
+        .option-input:checked+.option-circle {
+            border-color: var(--primary);
+            background: var(--primary);
+        }
+
+        .option-input:checked+.option-circle::after {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+
+        .option-input:checked~.option-text {
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .option-label.correct {
+            border-color: var(--success);
+            background: #ecfdf5;
+        }
+
+        .option-label.wrong {
+            border-color: var(--error);
+            background: #fef2f2;
+        }
+
+        /* Footer Actions */
+        .actions {
+            margin-top: 2rem;
+            display: flex;
+            justify-content: flex-end;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 0.75rem;
+            border: none;
+            font-weight: 600;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn-lg {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+
+        .btn-white {
+            background: white;
+            color: var(--primary);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn-white:hover {
+            background: #f8fafc;
+        }
+
+        .btn-secondary {
+            background: white;
+            border: 2px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: #f8fafc;
+            border-color: var(--text-muted);
+        }
+
+        /* Results Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+
+        .modal-overlay.open .modal {
+            transform: scale(1);
+        }
+
+        /* Chart Styles */
+        .chart-container {
+            position: relative;
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 2rem;
+        }
+
+        .donut-chart {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(#e2e8f0 0% 100%);
+            position: relative;
+            transition: background 1s ease-out;
+        }
+
+        .donut-hole {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 160px;
+            height: 160px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .chart-legend {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .legend-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .score-text {
+            position: relative;
+            z-index: 1;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-top: -0.5rem;
+            display: block;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo" onclick="goToDashboard()">ETEA Master</div>
+        <div style="display: flex; gap: 1rem; align-items: center;">
+            <div class="negative-badge">⚠️ Negative Marking: 0.25</div>
+            <div class="timer" id="timer">90:00</div>
+        </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboardView" class="view-section active">
+        <div class="dashboard-container">
+            <div class="hero-card">
+                <h1 class="hero-title">5th Mock Test - ETEA Style</h1>
+                <p class="hero-subtitle">Challenge yourself with 100 ultra-tough MCQs across Physics, Math, Pedagogy,
+                    GK, and Islamic Studies. Negative marking enabled.</p>
+                <button class="btn btn-white btn-lg" onclick="startQuiz()">Start New Test</button>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📝</div>
+                    <div class="stat-info">
+                        <h3>Tests Taken</h3>
+                        <div class="value" id="totalTests">0</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🎯</div>
+                    <div class="stat-info">
+                        <h3>Best Score</h3>
+                        <div class="value" id="bestScore">-</div>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <h3>Average</h3>
+                        <div class="value" id="avgScore">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="history-section">
+                <div class="history-header">
+                    <h2 class="section-title" style="font-size: 1.5rem; margin:0;">Result History</h2>
+                    <button class="btn btn-secondary" onclick="clearHistory()"
+                        style="font-size: 0.9rem; padding: 0.5rem 1rem;">Clear History</button>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Score</th>
+                                <th>Correct</th>
+                                <th>Wrong</th>
+                                <th>Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="historyList">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+                <div id="emptyHistory" class="empty-state" style="display: none;">
+                    No tests taken yet. Start your first test!
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- QUIZ VIEW -->
+    <div id="quizView" class="view-section">
+        <div class="quiz-layout">
+            <aside>
+                <nav class="nav-sections" id="navSections">
+                    <!-- Generated by JS -->
+                </nav>
+            </aside>
+
+            <section class="content">
+                <div class="section-header">
+                    <h1 class="section-title" id="currentSectionTitle">Physics</h1>
+                    <p class="section-desc">Select the best answer for each question.</p>
+                </div>
+
+                <div id="questionsContainer">
+                    <!-- Questions generated by JS -->
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-secondary" id="prevBtn" style="display:none">Previous Section</button>
+                    <button class="btn btn-primary" id="nextBtn">Next Section</button>
+                    <button class="btn btn-primary" id="submitBtn"
+                        style="display:none; background-color: var(--success);">Submit Test</button>
+                    <button class="btn btn-secondary" id="backToDashBtn" style="display:none;"
+                        onclick="goToDashboard()">Exit to Dashboard</button>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- RESULT MODAL -->
+    <div class="modal-overlay" id="resultModal">
+        <div class="modal">
+            <h2 style="margin-bottom: 2rem; font-size: 1.8rem;">Test Results</h2>
+
+            <div class="chart-container">
+                <div class="donut-chart" id="resultChart"></div>
+                <div class="donut-hole">
+                    <span id="scoreValue" style="font-size: 2.5rem; font-weight: 800; color: var(--text-main);">0</span>
+                    <span class="score-label">/ 100</span>
+                </div>
+            </div>
+
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--success);"></div>
+                    <span>Correct</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: var(--error);"></div>
+                    <span>Wrong</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background: #e2e8f0;"></div>
+                    <span>Skipped</span>
+                </div>
+            </div>
+
+            <p id="resultMessage" style="margin-bottom: 2rem; color: var(--text-muted);">Great effort!</p>
+
+            <div
+                style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0.5rem; margin-bottom: 2rem; text-align: center;">
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem;">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Correct</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--success);" id="correctCount">0</div>
+                </div>
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem;">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Wrong</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: var(--error);" id="wrongCount">0</div>
+                </div>
+                <div style="background: #f8fafc; padding: 1rem; border-radius: 0.5rem;">
+                    <div style="font-size: 0.8rem; color: var(--text-muted);">Skipped</div>
+                    <div style="font-size: 1.2rem; font-weight: 700; color: #64748b;" id="skippedCount">0</div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; justify-content: center;">
+                <button class="btn btn-secondary" onclick="goToDashboard()">Dashboard</button>
+                <button class="btn btn-primary" onclick="closeModal()">Review Answers</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const quizData = {
+            "Physics": [
+                { id: "A1", q: "The dimensional formula of impedance is:", options: ["ML²T⁻³A⁻²", "M L² T⁻² A⁻¹", "M⁰L⁰T¹A⁻¹", "M L T⁻³ A⁻²"], ans: 1, bloom: "Remembering" },
+                { id: "A2", q: "The SI unit of angular momentum is:", options: ["kg·m²/s", "N·m", "J·s", "Wb"], ans: 0, bloom: "Remembering" },
+                { id: "A3", q: "Which law states that “stress is directly proportional to strain”?", options: ["Pascal’s Law", "Hooke’s Law", "Bernoulli’s Law", "Faraday’s Law"], ans: 1, bloom: "Remembering" },
+                { id: "A4", q: "A body moves in a circle with constant speed. Which statement is correct?", options: ["Velocity is constant", "Acceleration is zero", "Acceleration changes direction continuously", "No force acts on the body"], ans: 2, bloom: "Understanding" },
+                { id: "A5", q: "If frequency of a wave increases but speed remains constant, wavelength will:", options: ["Increase", "Decrease", "Remain same", "Become zero"], ans: 1, bloom: "Understanding" },
+                { id: "A6", q: "Why does atmospheric pressure decrease with altitude?", options: ["Gravity increases", "Air density decreases", "Temperature increases", "Gas constant changes"], ans: 1, bloom: "Understanding" },
+                { id: "A7", q: "Transformer works on the principle of:", options: ["Static charge", "Mutual induction", "Thermionic emission", "Lorentz force"], ans: 1, bloom: "Understanding" },
+                { id: "A8", q: "A 20-kg block is pushed with 200 N. If friction is 60 N, acceleration is:", options: ["5 m/s²", "7 m/s²", "4 m/s²", "3 m/s²"], ans: 1, bloom: "Applying" },
+                { id: "A9", q: "A capacitor of 10 µF is charged to 50 V. Its stored energy is:", options: ["0.005 J", "0.0125 J", "0.025 J", "0.5 J"], ans: 1, bloom: "Applying" },
+                { id: "A10", q: "A resistor of 4 Ω is in series with 6 Ω. Voltage = 50 V. Current is:", options: ["2 A", "5 A", "3 A", "4 A"], ans: 1, bloom: "Applying" },
+                { id: "A11", q: "A body of mass 3 kg moving at 4 m/s has kinetic energy:", options: ["12 J", "24 J", "6 J", "48 J"], ans: 1, bloom: "Applying" },
+                { id: "A12", q: "Two bulbs 40 W and 100 W are connected in series. Which glows brighter?", options: ["40 W", "100 W", "Both equal", "None glows"], ans: 0, bloom: "Analyzing" },
+                { id: "A13", q: "In interference, dark fringes appear when:", options: ["Path difference = nλ", "Path difference = (2n+1)λ/2", "Path difference = λ/4", "Phases match"], ans: 1, bloom: "Analyzing" },
+                { id: "A14", q: "A projectile’s horizontal range doubles when:", options: ["Angle > 45°", "Initial speed doubles", "Mass increases", "Air resistance increases"], ans: 1, bloom: "Analyzing" },
+                { id: "A15", q: "When a satellite moves to a higher orbit:", options: ["KE increases, PE decreases", "KE decreases, PE increases", "Both decrease", "Both increase"], ans: 1, bloom: "Analyzing" },
+                { id: "A16", q: "Which situation demonstrates energy loss?", options: ["Elastic collision", "Perfectly inelastic collision", "Satellite orbit", "Free fall in vacuum"], ans: 1, bloom: "Evaluating" },
+                { id: "A17", q: "Which condition leads to resonance failure in bridges?", options: ["Low natural frequency", "Forced frequency = natural frequency", "Zero damping", "High amplitude only"], ans: 1, bloom: "Evaluating" },
+                { id: "A18", q: "Best explanation for superconductivity:", options: ["Electrons stop moving", "Resistance becomes infinite", "Cooper pairing reduces resistance to zero", "Atoms collapse"], ans: 2, bloom: "Evaluating" },
+                { id: "A19", q: "To design a sensitive galvanometer, you will use:", options: ["Thick coil + weak magnet", "Thin coil + strong magnet", "No magnet", "Iron coil only"], ans: 1, bloom: "Creating" },
+                { id: "A20", q: "You are tasked to minimize power loss in transmission lines. The best design uses:", options: ["Low voltage, high current", "High voltage, low current", "AC to DC at source", "Thickest possible wires"], ans: 1, bloom: "Creating" }
+            ],
+            "Mathematics": [
+                { id: "B1", q: "Derivative of ln(x) is:", options: ["1/x", "x", "ln(x)", "x⁻²"], ans: 0, bloom: "Remembering" },
+                { id: "B2", q: "Limit of sin(x)/x as x→0 is:", options: ["0", "1", "∞", "undefined"], ans: 1, bloom: "Remembering" },
+                { id: "B3", q: "∫ x dx =", options: ["x²/2", "2x", "ln(x)", "x³/3"], ans: 0, bloom: "Remembering" },
+                { id: "B4", q: "A function is one-to-one if:", options: ["Two inputs give same output", "Every input has two outputs", "Every output has exactly one input", "It is continuous"], ans: 2, bloom: "Understanding" },
+                { id: "B5", q: "Matrix A is invertible if:", options: ["det(A)=0", "det(A)≠0", "All entries positive", "Symmetric"], ans: 1, bloom: "Understanding" },
+                { id: "B6", q: "A sequence converges if:", options: ["Terms oscillate", "Terms approach a limit", "Terms increase", "Terms decrease"], ans: 1, bloom: "Understanding" },
+                { id: "B7", q: "A quadratic has real roots if:", options: ["b²−4ac < 0", "b²−4ac > 0", "a=0", "c=0"], ans: 1, bloom: "Understanding" },
+                { id: "B8", q: "If f(x)=3x², f′(2)= ?", options: ["6", "12", "9", "3"], ans: 1, bloom: "Applying" },
+                { id: "B9", q: "Solve log₂(x)=5 → x=?", options: ["10", "25", "32", "64"], ans: 2, bloom: "Applying" },
+                { id: "B10", q: "Slope of line through (2,5) & (6,17):", options: ["3", "4", "12/4", "17/2"], ans: 0, bloom: "Applying" },
+                { id: "B11", q: "Integral ∫ 1/x² dx =", options: ["-1/x", "ln(x)", "-x", "1/x"], ans: 0, bloom: "Applying" },
+                { id: "B12", q: "Set A={1,2,3}, B={2,3,4}. A∩B=?", options: ["{1}", "{1,4}", "{2,3}", "{}"], ans: 2, bloom: "Analyzing" },
+                { id: "B13", q: "If |x-3|=7, solutions are:", options: ["10 only", "-4 only", "10 & -4", "None"], ans: 2, bloom: "Analyzing" },
+                { id: "B14", q: "Which is NOT a vector space?", options: ["All real polynomials", "All positive real numbers", "All continuous functions", "ℝ²"], ans: 1, bloom: "Analyzing" },
+                { id: "B15", q: "If det(A)=5 and det(B)=2, det(AB)=?", options: ["10", "7", "5", "2"], ans: 0, bloom: "Analyzing" },
+                { id: "B16", q: "Statement “All primes are odd” is:", options: ["Always true", "Always false", "False (except 2)", "Sometimes true"], ans: 2, bloom: "Evaluating" },
+                { id: "B17", q: "Best method to solve system of 5 linear equations:", options: ["Substitution", "Graphical", "Gaussian elimination", "Quadratic formula"], ans: 2, bloom: "Evaluating" },
+                { id: "B18", q: "Which test is best for convergence of ∑ 1/n²?", options: ["Root test", "Ratio test", "Comparison test", "Divergence test"], ans: 2, bloom: "Evaluating" },
+                { id: "B19", q: "To design a function with no maximum, choose:", options: ["-x²", "x²", "eˣ", "ln(x)"], ans: 2, bloom: "Creating" },
+                { id: "B20", q: "To create a probability distribution, probabilities must:", options: ["Be negative", "Sum to 1", "Sum to >1", "Be irrational"], ans: 1, bloom: "Creating" }
+            ],
+            "Pedagogy": [
+                { id: "C1", q: "Bloom’s taxonomy was proposed by:", options: ["Skinner", "Bloom", "Piaget", "Bruner"], ans: 1, bloom: "Remembering" },
+                { id: "C2", q: "“Learning by doing” is by:", options: ["Thorndike", "Dewey", "Vygotsky", "Maslow"], ans: 1, bloom: "Remembering" },
+                { id: "C3", q: "Reinforcement concept is given by:", options: ["Tolman", "Skinner", "Freud", "Gestalt"], ans: 1, bloom: "Remembering" },
+                { id: "C4", q: "Formative assessment is used to:", options: ["Punish", "Improve learning", "Grade final", "Compare schools"], ans: 1, bloom: "Understanding" },
+                { id: "C5", q: "Scaffolding means:", options: ["Giving full answers", "Step-by-step support", "Punishment", "Memorization"], ans: 1, bloom: "Understanding" },
+                { id: "C6", q: "Inquiry method develops:", options: ["Rote memory", "Critical thinking", "Punishment fear", "Lecture ability"], ans: 1, bloom: "Understanding" },
+                { id: "C7", q: "Summative assessment occurs:", options: ["During learning", "After learning", "Before teaching", "None"], ans: 1, bloom: "Understanding" },
+                { id: "C8", q: "A teacher uses concept map. This enhances:", options: ["Memorization", "Conceptual clarity", "Punishment", "Homework"], ans: 1, bloom: "Applying" },
+                { id: "C9", q: "A slow learner benefits MOST from:", options: ["Fast pacing", "Remedial teaching", "Ignoring errors", "Competitive tasks"], ans: 1, bloom: "Applying" },
+                { id: "C10", q: "A 3-D model of atom is an example of:", options: ["Symbol", "Real object", "Analogue model", "Picture"], ans: 2, bloom: "Applying" },
+                { id: "C11", q: "Teacher grouping students for peer learning is:", options: ["Direct", "Cooperative learning", "Drill", "Inquiry"], ans: 1, bloom: "Applying" },
+                { id: "C12", q: "Student scores 10/50 on quiz and 45/50 on project. Analysis shows:", options: ["Student weak in all", "Student strong in project-based tasks", "Student strong in tests", "No information"], ans: 1, bloom: "Analyzing" },
+                { id: "C13", q: "A teacher using deductive method first presents:", options: ["Example", "Rule", "Activity", "Homework"], ans: 1, bloom: "Analyzing" },
+                { id: "C14", q: "A student answering quickly but incorrectly indicates:", options: ["Guessing", "High confidence", "Deep learning", "Good reasoning"], ans: 0, bloom: "Analyzing" },
+                { id: "C15", q: "In lesson plan, “evaluation” part checks:", options: ["Homework", "Learning outcomes", "Teacher salary", "Class decorum"], ans: 1, bloom: "Analyzing" },
+                { id: "C16", q: "Best strategy for overcrowded classroom:", options: ["Ignore students", "Maintain lecture only", "Use group activities", "Close classroom"], ans: 2, bloom: "Evaluating" },
+                { id: "C17", q: "The most valid assessment tool is:", options: ["Teacher opinion", "Standardized test", "Student notebook", "Homework completion"], ans: 1, bloom: "Evaluating" },
+                { id: "C18", q: "Best approach for inclusive education:", options: ["Separate classes", "Discrimination", "Differentiated instruction", "Removal of facilities"], ans: 2, bloom: "Evaluating" },
+                { id: "C19", q: "Teacher designs a new rubric. This is:", options: ["Evaluating", "Creating", "Understanding", "Applying"], ans: 1, bloom: "Creating" },
+                { id: "C20", q: "Teacher forms new cooperative roles. This is:", options: ["Recalling", "Creating", "Punishing", "Observing"], ans: 1, bloom: "Creating" }
+            ],
+            "General Knowledge": [
+                { id: "D1", q: "Capital of Kazakhstan:", options: ["Astana", "Baku", "Minsk", "Tashkent"], ans: 0, bloom: "Remembering" },
+                { id: "D2", q: "Who discovered penicillin?", options: ["Newton", "Fleming", "Darwin", "Einstein"], ans: 1, bloom: "Remembering" },
+                { id: "D3", q: "Largest desert in world:", options: ["Sahara", "Gobi", "Antarctic", "Australian"], ans: 2, bloom: "Remembering" },
+                { id: "D4", q: "GDP measures:", options: ["Wealth", "Income inequality", "Total value of goods/services", "Taxes"], ans: 2, bloom: "Understanding" },
+                { id: "D5", q: "NATO is mainly a:", options: ["Trade union", "Military alliance", "Court system", "Health organization"], ans: 1, bloom: "Understanding" },
+                { id: "D6", q: "Climate change refers to:", options: ["One day weather", "Long term variation", "Earthquake", "Volcano"], ans: 1, bloom: "Understanding" },
+                { id: "D7", q: "UNESCO focuses on:", options: ["Banking", "Education & culture", "Trade", "Weapons"], ans: 1, bloom: "Understanding" },
+                { id: "D8", q: "If population grows 3% yearly, it will:", options: ["Stay same", "Decrease", "Increase exponentially", "Increase linearly"], ans: 2, bloom: "Applying" },
+                { id: "D9", q: "Best way to save water is:", options: ["Open taps", "Fix leakages", "Pollute rivers", "Increase usage"], ans: 1, bloom: "Applying" },
+                { id: "D10", q: "A farmer wanting more yield should use:", options: ["Stone", "Fertilizers wisely", "Plastic", "Coal"], ans: 1, bloom: "Applying" },
+                { id: "D11", q: "Earthquake measured by:", options: ["Barometer", "Richter scale", "Thermometer", "Hygrometer"], ans: 1, bloom: "Applying" },
+                { id: "D12", q: "Country with highest population is:", options: ["India", "China", "USA", "Indonesia"], ans: 0, bloom: "Analyzing" },
+                { id: "D13", q: "Oil price increases lead to:", options: ["Lower inflation", "Higher inflation", "No change", "Zero GDP"], ans: 1, bloom: "Analyzing" },
+                { id: "D14", q: "Corruption reduces:", options: ["Efficiency", "Transparency", "Growth", "All above"], ans: 3, bloom: "Analyzing" },
+                { id: "D15", q: "Antibiotic resistance increases because of:", options: ["Overuse", "Proper use", "No use", "Balanced use"], ans: 0, bloom: "Analyzing" },
+                { id: "D16", q: "Best method for economic stability:", options: ["High inflation", "Price controls only", "Stable monetary policy", "Random taxation"], ans: 2, bloom: "Evaluating" },
+                { id: "D17", q: "Most sustainable energy source:", options: ["Coal", "Solar", "Oil", "Uranium"], ans: 1, bloom: "Evaluating" },
+                { id: "D18", q: "Which action harms environment most?", options: ["Plantation", "Recycling", "Plastic burning", "Eco-friendly bags"], ans: 2, bloom: "Evaluating" },
+                { id: "D19", q: "To reduce pollution cities should design:", options: ["More smoke zones", "Green public transport", "More plastic units", "More coal factories"], ans: 1, bloom: "Creating" },
+                { id: "D20", q: "Best plan for food security:", options: ["Burn crops", "Food storage systems", "Destroy farms", "Poison fields"], ans: 1, bloom: "Creating" }
+            ],
+            "Islamic & Pak Studies": [
+                { id: "E1", q: "First revealed Surah:", options: ["Fatiha", "Alaq", "Ikhlas", "Nas"], ans: 1, bloom: "Remembering" },
+                { id: "E2", q: "Hazrat Umar’s title:", options: ["Farooq e Azam", "Siddique", "Ameen", "Ghani"], ans: 0, bloom: "Remembering" },
+                { id: "E3", q: "Pakistan Resolution year:", options: ["1930", "1940", "1947", "1956"], ans: 1, bloom: "Remembering" },
+                { id: "E4", q: "Zakat becomes compulsory when:", options: ["No wealth", "Nisab reached", "No income", "Poor"], ans: 1, bloom: "Understanding" },
+                { id: "E5", q: "Objective Resolution stressed:", options: ["Secularism", "Sovereignty of Allah", "War", "Dictatorship"], ans: 1, bloom: "Understanding" },
+                { id: "E6", q: "Treaty of Hudaibiyah occurred in:", options: ["2 AH", "6 AH", "10 AH", "5 AH"], ans: 1, bloom: "Understanding" },
+                { id: "E7", q: "Sir Syed’s main focus was:", options: ["War", "Education reform", "Agriculture", "Weapons"], ans: 1, bloom: "Understanding" },
+                { id: "E8", q: "A person with 100g gold pays Zakat of:", options: ["0.5g", "2.5g", "10g", "None"], ans: 1, bloom: "Applying" },
+                { id: "E9", q: "Constitution of 1973 is:", options: ["Federal", "Unitary", "Dictatorial", "Temporary"], ans: 0, bloom: "Applying" },
+                { id: "E10", q: "Pakistan’s first PM:", options: ["Liaquat Ali Khan", "Jinnah", "Ayub Khan", "Benazir"], ans: 0, bloom: "Applying" },
+                { id: "E11", q: "Direction of Qibla from Pakistan:", options: ["North", "South", "West", "East"], ans: 2, bloom: "Applying" },
+                { id: "E12", q: "Which event strengthened Muslims in Madinah?", options: ["Battle of Badr", "Battle of Uhud", "Battle of Khandaq", "Treaty of Hudaybiyah"], ans: 0, bloom: "Analyzing" },
+                { id: "E13", q: "Mughal decline mainly due to:", options: ["Strong rulers", "Weak administration", "Foreign stability", "Industrial growth"], ans: 1, bloom: "Analyzing" },
+                { id: "E14", q: "Pakistan’s economic challenge is:", options: ["High tax revenue", "High exports", "Circular debt", "Cheap fuel"], ans: 2, bloom: "Analyzing" },
+                { id: "E15", q: "Kashmir dispute occurred due to:", options: ["UN", "Maharaja’s decision", "China", "Army"], ans: 1, bloom: "Analyzing" },
+                { id: "E16", q: "Most effective strategy for interfaith harmony:", options: ["Hate", "Dialogue", "War", "Discrimination"], ans: 1, bloom: "Evaluating" },
+                { id: "E17", q: "Best Islamic economic principle for fairness:", options: ["Riba", "Zakat", "Exploitation", "Hoarding"], ans: 1, bloom: "Evaluating" },
+                { id: "E18", q: "A government ensures justice by:", options: ["Corruption", "Weak rule of law", "Strong rule of law", "Ignoring courts"], ans: 2, bloom: "Evaluating" },
+                { id: "E19", q: "To promote unity, a leader must design policies of:", options: ["Hatred", "Inclusion", "Segregation", "Violence"], ans: 1, bloom: "Creating" },
+                { id: "E20", q: "To improve literacy nationwide, Pakistan should develop:", options: ["Better curriculum", "No schools", "Close universities", "Stop exams"], ans: 0, bloom: "Creating" }
+            ]
+        };
+
+        // --- STATE ---
+        let currentSectionIndex = 0;
+        const sectionNames = Object.keys(quizData);
+        let userAnswers = {};
+        let isSubmitted = false;
+        let timerInterval;
+
+        // --- ELEMENTS ---
+        const dashboardView = document.getElementById('dashboardView');
+        const quizView = document.getElementById('quizView');
+        const navContainer = document.getElementById('navSections');
+        const questionsContainer = document.getElementById('questionsContainer');
+        const currentSectionTitle = document.getElementById('currentSectionTitle');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const submitBtn = document.getElementById('submitBtn');
+        const backToDashBtn = document.getElementById('backToDashBtn');
+        const timerEl = document.getElementById('timer');
+
+        // --- INIT ---
+        function init() {
+            loadHistory();
+        }
+
+        // --- NAVIGATION ---
+        function goToDashboard() {
+            // Stop timer if running
+            clearInterval(timerInterval);
+            timerEl.style.display = 'none';
+
+            // Switch views
+            quizView.classList.remove('active');
+            dashboardView.classList.add('active');
+
+            // Close modal if open
+            closeModal();
+
+            // Reload history to reflect new results
+            loadHistory();
+        }
+
+        function startQuiz() {
+            // Reset state
+            userAnswers = {};
+            isSubmitted = false;
+            currentSectionIndex = 0;
+
+            // Switch views
+            dashboardView.classList.remove('active');
+            quizView.classList.add('active');
+
+            // Reset UI
+            backToDashBtn.style.display = 'none';
+            submitBtn.style.display = 'none';
+            nextBtn.style.display = 'block';
+
+            // Render
+            renderNav();
+            renderSection(0);
+
+            // Start Timer
+            timerEl.style.display = 'block';
+            startTimer(90 * 60);
+        }
+
+        // --- HISTORY & STORAGE ---
+        function loadHistory() {
+            const history = JSON.parse(localStorage.getItem('etea_mock_history') || '[]');
+            const historyList = document.getElementById('historyList');
+            const emptyState = document.getElementById('emptyHistory');
+
+            // Stats
+            document.getElementById('totalTests').textContent = history.length;
+
+            if (history.length > 0) {
+                const scores = history.map(h => h.score);
+                const maxScore = Math.max(...scores);
+                const avg = scores.reduce((a, b) => a + b, 0) / scores.length;
+
+                document.getElementById('bestScore').textContent = maxScore.toFixed(2);
+                document.getElementById('avgScore').textContent = avg.toFixed(2);
+
+                emptyState.style.display = 'none';
+                historyList.innerHTML = history.reverse().map(h => {
+                    let badgeClass = 'score-avg';
+                    if (h.score >= 80) badgeClass = 'score-good';
+                    if (h.score < 50) badgeClass = 'score-bad';
+
+                    return `
+                        <tr>
+                            <td>${new Date(h.date).toLocaleDateString()} ${new Date(h.date).toLocaleTimeString()}</td>
+                            <td><span class="score-badge ${badgeClass}">${h.score.toFixed(2)}</span></td>
+                            <td style="color: var(--success); font-weight:600;">${h.correct}</td>
+                            <td style="color: var(--error); font-weight:600;">${h.wrong}</td>
+                            <td>${h.score >= 50 ? 'Pass' : 'Fail'}</td>
+                        </tr>
+                    `;
+                }).join('');
+            } else {
+                document.getElementById('bestScore').textContent = '-';
+                document.getElementById('avgScore').textContent = '-';
+                historyList.innerHTML = '';
+                emptyState.style.display = 'block';
+            }
+        }
+
+        function clearHistory() {
+            if (confirm('Clear all test history?')) {
+                localStorage.removeItem('etea_mock_history');
+                loadHistory();
+            }
+        }
+
+        function saveResultToHistory(score, correct, wrong) {
+            const history = JSON.parse(localStorage.getItem('etea_mock_history') || '[]');
+            history.push({
+                date: new Date().toISOString(),
+                score: score,
+                correct: correct,
+                wrong: wrong,
+                total: 100
+            });
+            localStorage.setItem('etea_mock_history', JSON.stringify(history));
+        }
+
+        // --- RENDER QUIZ ---
+        function renderNav() {
+            navContainer.innerHTML = '';
+            sectionNames.forEach((name, index) => {
+                const btn = document.createElement('button');
+                btn.className = `nav-btn ${index === currentSectionIndex ? 'active' : ''}`;
+                btn.onclick = () => {
+                    currentSectionIndex = index;
+                    renderSection(index);
+                    renderNav();
+                };
+
+                const answeredCount = quizData[name].filter(q => userAnswers[q.id] !== undefined).length;
+                const totalCount = quizData[name].length;
+
+                btn.innerHTML = `
+                    <span>${name}</span>
+                    <span class="badge">${answeredCount}/${totalCount}</span>
+                `;
+                navContainer.appendChild(btn);
+            });
+        }
+
+        function renderSection(index) {
+            const sectionName = sectionNames[index];
+            currentSectionTitle.textContent = sectionName;
+
+            // Update buttons
+            prevBtn.style.display = index === 0 ? 'none' : 'block';
+
+            if (isSubmitted) {
+                nextBtn.style.display = index === sectionNames.length - 1 ? 'none' : 'block';
+                submitBtn.style.display = 'none';
+                backToDashBtn.style.display = 'block';
+            } else {
+                if (index === sectionNames.length - 1) {
+                    nextBtn.style.display = 'none';
+                    submitBtn.style.display = 'block';
+                } else {
+                    nextBtn.style.display = 'block';
+                    submitBtn.style.display = 'none';
+                }
+            }
+
+            // Render Questions
+            questionsContainer.innerHTML = '';
+            quizData[sectionName].forEach(q => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+
+                card.innerHTML = `
+                    <div class="q-header">
+                        <span class="q-number">${q.id}</span>
+                        <span class="q-bloom">${q.bloom}</span>
+                    </div>
+                    <div class="q-text">${q.q}</div>
+                    <div class="options-grid">
+                        ${q.options.map((opt, i) => {
+                    const isChecked = userAnswers[q.id] === i ? 'checked' : '';
+                    let optionClass = 'option-label';
+
+                    if (isSubmitted) {
+                        if (i === q.ans) optionClass += ' correct';
+                        else if (userAnswers[q.id] === i && i !== q.ans) optionClass += ' wrong';
+                    }
+
+                    return `
+                                <label class="${optionClass}">
+                                    <input type="radio" name="${q.id}" class="option-input" value="${i}" ${isChecked} ${isSubmitted ? 'disabled' : ''} onchange="handleAnswer('${q.id}', ${i})">
+                                    <div class="option-circle"></div>
+                                    <span class="option-text">${opt}</span>
+                                </label>
+                            `;
+                }).join('')}
+                    </div>
+                `;
+                questionsContainer.appendChild(card);
+            });
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // --- LOGIC ---
+        window.handleAnswer = (qId, optionIndex) => {
+            if (isSubmitted) return;
+            userAnswers[qId] = optionIndex;
+            renderNav(); // Update badges
+        };
+
+        prevBtn.onclick = () => {
+            if (currentSectionIndex > 0) {
+                currentSectionIndex--;
+                renderSection(currentSectionIndex);
+                renderNav();
+            }
+        };
+
+        nextBtn.onclick = () => {
+            if (currentSectionIndex < sectionNames.length - 1) {
+                currentSectionIndex++;
+                renderSection(currentSectionIndex);
+                renderNav();
+            }
+        };
+
+        submitBtn.onclick = () => {
+            if (confirm('Are you sure you want to submit the test?')) {
+                calculateResults();
+            }
+        };
+
+        function calculateResults() {
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let correct = 0;
+            let wrong = 0;
+            let skipped = 0;
+            let total = 0;
+
+            sectionNames.forEach(name => {
+                quizData[name].forEach(q => {
+                    total++;
+                    if (userAnswers[q.id] === q.ans) {
+                        correct++;
+                    } else if (userAnswers[q.id] !== undefined) {
+                        wrong++;
+                    } else {
+                        skipped++;
+                    }
+                });
+            });
+
+            // Negative marking: 0.25 per wrong
+            const score = correct - (wrong * 0.25);
+            const finalScore = Math.max(0, score); // No negative total score
+
+            // Save to history
+            saveResultToHistory(finalScore, correct, wrong);
+
+            // Show Modal
+            document.getElementById('scoreValue').textContent = finalScore.toFixed(2);
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('wrongCount').textContent = wrong;
+            document.getElementById('skippedCount').textContent = skipped;
+
+            // Calculate Chart Angles
+            // Total 360 degrees
+            // Correct segment
+            const correctDeg = (correct / total) * 360;
+            const wrongDeg = (wrong / total) * 360;
+            const skippedDeg = (skipped / total) * 360;
+
+            const chart = document.getElementById('resultChart');
+            // Colors: Correct (Green), Wrong (Red), Skipped (Gray)
+            // Conic gradient syntax: color startDeg endDeg, ...
+
+            const colorSuccess = '#10b981';
+            const colorError = '#ef4444';
+            const colorSkipped = '#e2e8f0';
+
+            // Segment 1: Correct (0 to correctDeg)
+            // Segment 2: Wrong (correctDeg to correctDeg + wrongDeg)
+            // Segment 3: Skipped (remainder)
+
+            chart.style.background = `conic-gradient(
+                ${colorSuccess} 0deg ${correctDeg}deg,
+                ${colorError} ${correctDeg}deg ${correctDeg + wrongDeg}deg,
+                ${colorSkipped} ${correctDeg + wrongDeg}deg 360deg
+            )`;
+
+            document.getElementById('resultModal').classList.add('open');
+
+            // Re-render current section to show answers and update buttons
+            renderSection(currentSectionIndex);
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('open');
+        }
+
+        function startTimer(duration) {
+            let timer = duration, minutes, seconds;
+            timerInterval = setInterval(function () {
+                minutes = parseInt(timer / 60, 10);
+                seconds = parseInt(timer % 60, 10);
+
+                minutes = minutes < 10 ? "0" + minutes : minutes;
+                seconds = seconds < 10 ? "0" + seconds : seconds;
+
+                timerEl.textContent = minutes + ":" + seconds;
+
+                if (--timer < 0) {
+                    clearInterval(timerInterval);
+                    alert("Time is up!");
+                    calculateResults();
+                }
+            }, 1000);
+        }
+
+        init();
+
+    </script>
+</body>
+
+</html>
